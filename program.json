@@ -1,0 +1,96 @@
+{
+  "name": "3-Week Rotating Full Body",
+  "startDate": "2026-11-29",
+  "cycleWeeks": 3,
+  "dumbbellStepsLb": [10, 20, 30, 40, 50],
+  "schedule": {
+    "MONDAY":    ["optional", "optional", "optional"],
+    "TUESDAY":   ["optional", "optional", "optional"],
+    "WEDNESDAY": ["A", "B", "C"],
+    "THURSDAY":  ["walk", "walk", "walk"],
+    "FRIDAY":    ["B", "C", "A"],
+    "SATURDAY":  ["mobility", "mobility", "mobility"],
+    "SUNDAY":    ["C", "A", "B"]
+  },
+  "restDays": [
+    { "id": "optional", "name": "Rest (optional spin)", "label": "Optional spin", "detail": "Optional easy stationary bike spin or mobility", "minutes": 20, "optional": true, "activities": ["bike", "mobility", "walk"] },
+    { "id": "walk", "name": "Rest / light walk", "label": "Light walk", "detail": "Recovery day: an easy walk", "minutes": 30, "optional": true, "activities": ["walk", "mobility", "bike"] },
+    { "id": "mobility", "name": "Rest / mobility", "label": "Mobility", "detail": "Recovery day: mobility and stretching", "minutes": 20, "optional": true, "activities": ["mobility", "walk", "bike"] }
+  ],
+  "workouts": [
+    {
+      "id": "A",
+      "name": "Workout A",
+      "subtitle": "Incline Press, Goblet Squat & Bike Sprints",
+      "focus": "Upper push + squat + bike intervals",
+      "blocks": [
+        { "id": "A_warm", "title": "Warm-up", "exercises": [
+          { "id": "A_warmup", "name": "Bike spin + mobility", "detail": "2 min easy bike, then band pull-aparts, world's greatest stretch and bodyweight squats", "minutes": 5, "equipment": "bike" } ] },
+        { "id": "A_ss1", "title": "Superset 1", "rounds": 3, "rest": "60–75 s", "exercises": [
+          { "id": "A_incline_press", "name": "Incline Dumbbell Bench Press", "detail": "Bench at 30–45°", "repsMin": 8, "repsMax": 10, "equipment": "dumbbell" },
+          { "id": "A_trx_row", "name": "TRX Inverted Row", "detail": "Walk feet forward to make it harder", "repsMin": 10, "repsMax": 12, "equipment": "trx" } ] },
+        { "id": "A_ss2", "title": "Superset 2", "rounds": 3, "rest": "60–75 s", "exercises": [
+          { "id": "A_goblet_squat", "name": "Heavy Goblet Squat", "detail": "One dumbbell at the chest; heels on the mat edge if needed", "repsMin": 10, "repsMax": 12, "equipment": "dumbbell", "defaultLb": 40 },
+          { "id": "A_sa_ohp", "name": "Single-Arm Dumbbell Overhead Press", "detail": "Standing", "repsMin": 8, "repsMax": 10, "perSide": true, "equipment": "dumbbell" } ] },
+        { "id": "A_ss3", "title": "Superset 3", "rounds": 2, "rest": "60–75 s", "exercises": [
+          { "id": "A_face_pull", "name": "Band Face Pulls", "detail": "Band anchored to the TRX strap or a high point", "repsMin": 15, "equipment": "band" },
+          { "id": "A_rev_crunch", "name": "Decline Bench Reverse Crunch", "detail": "Bench set to decline", "repsMin": 12, "equipment": "bodyweight" } ] },
+        { "id": "A_fin", "title": "Finisher", "exercises": [
+          { "id": "A_finisher", "name": "Bike sprints", "detail": "20 s hard sprint / 40 s easy pedal × 8 rounds", "minutes": 8, "equipment": "bike" } ] },
+        { "id": "A_cool", "title": "Cooldown", "exercises": [
+          { "id": "A_cooldown", "name": "Mat breathing + stretching", "detail": "Slow breathing and stretch any tight spots", "minutes": 2, "equipment": "mat" } ] }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Workout B",
+      "subtitle": "Hinge, Heavy Row & Kettlebell Complex",
+      "focus": "Hinge + upper pull + kettlebell conditioning",
+      "blocks": [
+        { "id": "B_warm", "title": "Warm-up", "exercises": [
+          { "id": "B_warmup", "name": "Bike spin + mobility", "detail": "2 min easy bike, then band pull-aparts, world's greatest stretch and bodyweight squats", "minutes": 5, "equipment": "bike" } ] },
+        { "id": "B_ss1", "title": "Superset 1", "rounds": 3, "rest": "60–75 s", "exercises": [
+          { "id": "B_rdl", "name": "Dumbbell Romanian Deadlift", "detail": "3-second lowering", "repsMin": 10, "repsMax": 12, "equipment": "dumbbell" },
+          { "id": "B_flat_press", "name": "Flat Dumbbell Bench Press", "detail": "", "repsMin": 8, "repsMax": 10, "equipment": "dumbbell" } ] },
+        { "id": "B_ss2", "title": "Superset 2", "rounds": 3, "rest": "60–75 s", "exercises": [
+          { "id": "B_sa_row", "name": "Single-Arm Bench-Supported Row", "detail": "One dumbbell", "repsMin": 10, "perSide": true, "equipment": "dumbbell", "defaultLb": 40 },
+          { "id": "B_atomic_pushup", "name": "TRX Atomic Push-Up", "detail": "Or TRX push-up + knee tuck", "repsMin": 8, "repsMax": 10, "equipment": "trx" } ] },
+        { "id": "B_ss3", "title": "Superset 3", "rounds": 2, "rest": "60–75 s", "exercises": [
+          { "id": "B_lat_front_raise", "name": "Lateral Raise + Front Raise", "detail": "10 of each", "repsMin": 10, "equipment": "dumbbell", "defaultLb": 10 },
+          { "id": "B_pallof", "name": "Banded Pallof Press", "detail": "Band looped around the TRX strap at chest height", "repsMin": 10, "perSide": true, "equipment": "band" } ] },
+        { "id": "B_fin", "title": "Finisher", "exercises": [
+          { "id": "B_finisher", "name": "Kettlebell EMOM", "detail": "Every minute: 12 two-hand swings + 6 goblet squats, rest the remainder", "minutes": 8, "equipment": "kettlebell", "fixedLb": 20 } ] },
+        { "id": "B_cool", "title": "Cooldown", "exercises": [
+          { "id": "B_cooldown", "name": "Mat breathing + stretching", "detail": "Slow breathing and stretch any tight spots", "minutes": 2, "equipment": "mat" } ] }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Workout C",
+      "subtitle": "Split Squat, TRX Pull & Aerobic Flush",
+      "focus": "Unilateral lower + TRX/bench hybrid + steady bike",
+      "blocks": [
+        { "id": "C_warm", "title": "Warm-up", "exercises": [
+          { "id": "C_warmup", "name": "Bike spin + mobility", "detail": "2 min easy bike, then band pull-aparts, world's greatest stretch and bodyweight squats", "minutes": 5, "equipment": "bike" } ] },
+        { "id": "C_ss1", "title": "Superset 1", "rounds": 3, "rest": "60–75 s", "exercises": [
+          { "id": "C_bss", "name": "Bulgarian Split Squat", "detail": "Rear foot on the bench, a dumbbell in each hand", "repsMin": 8, "repsMax": 10, "perSide": true, "equipment": "dumbbell", "defaultLb": 10 },
+          { "id": "C_ytw", "name": "TRX Y-T-W Raises", "detail": "Body angled back, control the descent", "repsMin": 8, "equipment": "trx" } ] },
+        { "id": "C_ss2", "title": "Superset 2", "rounds": 3, "rest": "60–75 s", "exercises": [
+          { "id": "C_kb_clean_press", "name": "Kettlebell Single-Arm Clean & Press", "detail": "", "repsMin": 8, "perSide": true, "equipment": "kettlebell", "fixedLb": 20 },
+          { "id": "C_trx_ham_curl", "name": "TRX Hamstring Curl", "detail": "Or glute bridge march on the mat", "repsMin": 10, "repsMax": 12, "equipment": "trx" } ] },
+        { "id": "C_ss3", "title": "Superset 3", "rounds": 2, "rest": "60–75 s", "exercises": [
+          { "id": "C_incline_curl", "name": "Incline Dumbbell Curl", "detail": "Bench at 45–60°", "repsMin": 10, "repsMax": 12, "equipment": "dumbbell" },
+          { "id": "C_band_triceps", "name": "Overhead Band Triceps Extension", "detail": "", "repsMin": 12, "repsMax": 15, "equipment": "band" } ] },
+        { "id": "C_fin", "title": "Finisher", "exercises": [
+          { "id": "C_finisher", "name": "Zone 2 bike", "detail": "Steady ride, nasal breathing, moderate resistance", "minutes": 10, "equipment": "bike" } ] },
+        { "id": "C_cool", "title": "Cooldown", "exercises": [
+          { "id": "C_cooldown", "name": "Mat breathing + stretching", "detail": "Slow breathing and stretch any tight spots", "minutes": 2, "equipment": "mat" } ] }
+      ]
+    }
+  ],
+  "notes": [
+    "Double progression: stay at a weight until every set reaches the top of the rep range with 1–2 reps left, then move up one dumbbell step (10 lb).",
+    "Fixed weights (20 lb kettlebell, or when you're at 50 lb): slow the lowering to 3 s, add a 1 s pause at the bottom, or cut rest from 75 s toward 45 s.",
+    "Week 4 starts a new cycle back at Week 1 with slightly heavier weights or 1–2 extra reps."
+  ]
+}
