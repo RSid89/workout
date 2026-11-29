@@ -23,6 +23,11 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
+      - name: Unpack project zip
+        run: |
+          unzip -q -o workout-tv.zip -d src
+          ls src/workout-tv
+
       - name: Restore signing key from secret
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -31,25 +36,23 @@ jobs:
             echo "::error::Missing KEYSTORE_BASE64 secret. Add it under Settings > Secrets and variables > Actions (see README)."
             exit 1
           fi
-          mkdir -p keystore
-          echo "$KEYSTORE_BASE64" | base64 -d > keystore/workouttv.jks
+          mkdir -p src/workout-tv/keystore
+          echo "$KEYSTORE_BASE64" | base64 -d > src/workout-tv/keystore/workouttv.jks
 
       - name: Build both apps
+        working-directory: src/workout-tv
         run: |
           gradle assembleRelease --no-daemon
 
       - name: Rename APKs
         run: |
           mkdir out
-          cp tv/build/outputs/apk/release/tv-release.apk out/WorkoutTV-streamer.apk
-          cp phone/build/outputs/apk/release/phone-release.apk out/WorkoutLog-phone.apk
+          cp src/workout-tv/tv/build/outputs/apk/release/tv-release.apk out/WorkoutTV-streamer.apk
+          cp src/workout-tv/phone/build/outputs/apk/release/phone-release.apk out/WorkoutLog-phone.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: Build ${{ github.run_number }}
-          body: |
-            Install **WorkoutTV-streamer.apk** on the Google TV Streamer and **WorkoutLog-phone.apk** on the Pixel.
-            Each build installs over the previous one and keeps your history.
-        
+          body:
