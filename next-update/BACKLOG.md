@@ -2,27 +2,7 @@
 
 Ideas agreed on but tabled (updated January 1, 2027). When asked "what's next?", start here.
 
-## Requested January 1, 2027 (do these first; not built yet)
-1. **Remove "Log as planned".** Go back to how logging worked before: each round shows the reps with − / + and a **Log** button. Remove "Log something different" too.
-2. **Export history** from the phone's History tab. It was never built; details are under "Export and share history" below.
-3. **Add the six new exercise pictures.** They are in `next-update/pictures/`; copy them to `shared/src/main/assets/moves/` and set `images` in `program.json`:
-   - `C_bss` Bulgarian Split Squat: `bulgarian_split_squat`
-   - `D2_ball_ham_curl` Stability Ball Hamstring Curl: `ball_hamstring_curl`
-   - `C2_good_mornings` Banded Good Mornings: `banded_good_morning`
-   - `C_incline_curl` Incline Dumbbell Biceps Curl: `incline_curl`
-   - `C_band_triceps` Overhead Band Triceps Extension: `band_overhead_triceps`
-   - `A_goblet_squat` Heavy Goblet Squat: `goblet_squat` (replaces the sumo squat drawing)
-
-   If the plan was edited on the phone, make sure the saved copy picks up the new pictures too.
-
 ## Next update (planned for early 2027)
-
-### Export and share history (requested Dec 22, 2026)
-From the phone's History tab, an **Export** button that creates and shares (Android share sheet: email, Drive, Messages, etc.):
-- **Excel (.xlsx)**: a *Sets* sheet (date, workout, phase, exercise, round, reps, weight, goal, goal hit), a *Sessions* sheet (date, workout, finished, minutes, notes, rest-day activity) and a *Progress* sheet (best weight and total reps per exercise per session).
-- **PDF report**: printable summary for a date range: streak, workouts done, weekly summaries, per-exercise weight charts, and a session-by-session log.
-- **CSV**: plain backup of everything (also covers the "Backup" item below).
-- Choose the range: this week, last 8 weeks, all time, or custom dates.
 
 ### Two people + iPhone (answers received Dec 22, 2026)
 Answers: **separate plans**, **don't train at the same time**, **history not private**.
@@ -37,7 +17,13 @@ Answers: **separate plans**, **don't train at the same time**, **history not pri
 - **Workout-day reminder** on the phone (e.g. Wednesday at a time you pick).
 - **Exercise demos**: a QR code on the TV detail panel that opens a demo video on the phone.
 - **Heart rate after a workout**: read the Fitbit Air's heart rate from Health Connect afterwards and show average HR and time in Zone 2 in History (live HR on the TV isn't practical; the Fitbit syncs periodically).
-- **Backup**: export history to a CSV file, since it lives only on the two devices.
+
+## Done in version 3.2 (January 2027)
+- Logging is back to reps with − / + and a **Log** button; "Log as planned" is gone.
+- **Export** in the phone's History tab: Excel (Sets, Sessions, Progress), a printable PDF report, or CSV, for this week, the last 8 weeks, all time or custom dates. Share it or save it to the phone.
+- Six new exercise pictures; a plan edited on the phone picks them up too.
+- Workouts from the earlier plans show their exercise names instead of "other items logged".
+- Light weeks count goals against 2 rounds, not 3.
 
 ## Done in version 3.1 (January 2027)
 - Corner window (confirmed working on the TV): the Google TV Streamer does support it. Choosing Workout TV on the home screen now brings it back to full screen, and the corner shows its own small layout.
@@ -46,7 +32,7 @@ Answers: **separate plans**, **don't train at the same time**, **history not pri
 - New 4-day upper/lower plan; 7-day weeks from the start date with 4 workouts and 3 rest or mobility days.
 - Move any day within its week, on the phone or the TV. Undone workouts carry forward.
 - Exercise pictures on TV and phone, with a picture picker in the Plan tab.
-- Log as planned: one tap per round.
+- Log as planned: one tap per round (removed in 3.2).
 - Google Health: set start time and length when finishing; workouts logged ahead save by themselves after they end. Waiting to hear whether this fixes the failed saves (the phone's Settings tab shows the last error).
 
 ## Done in version 2
